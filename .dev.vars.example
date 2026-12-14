@@ -1,0 +1,13 @@
+# Copie este arquivo para .dev.vars (desenvolvimento local) ou configure com:
+#   npx wrangler secret put SESSION_SECRET
+#
+# SESSION_SECRET: segredo aleatório com pelo menos 32 caracteres.
+# Usado para derivar identificadores pseudonimizados de rate limiting (HMAC-SHA256).
+SESSION_SECRET=substitua-por-uma-string-aleatoria-longa-com-no-minimo-32-caracteres
+
+# Opcional. Iterações do PBKDF2-SHA256 para NOVOS hashes de senha (padrão: 100000).
+# Hashes já existentes guardam a própria contagem de iterações.
+# PASSWORD_ITERATIONS=100000
+
+# Ambiente local (não é segredo).
+ENVIRONMENT=development

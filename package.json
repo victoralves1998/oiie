@@ -1,0 +1,27 @@
+{
+  "name": "photolink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PhotoLink — plataforma de links temporários para captura segura de fotografias com Cloudflare Workers, D1 e R2.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "setup": "node scripts/setup.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "db:migrate": "wrangler d1 migrations apply photolink-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply photolink-db --local",
+    "admin:create": "node scripts/create-admin.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-api.mjs",
+    "test:ui": "node scripts/ui-test.mjs",
+    "test:cron": "node scripts/test-cron.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261211.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

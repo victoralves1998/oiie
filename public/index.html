@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Acesso administrativo ao PhotoLink.">
+  <title>PhotoLink — Acesso administrativo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-hero" aria-label="Sobre o PhotoLink">
+      <a class="brand" href="/" aria-label="PhotoLink">
+        <span class="brand-mark" data-icon="camera" data-icon-size="20"></span>
+        <span class="brand-name">PhotoLink</span>
+      </a>
+
+      <div class="login-hero-content">
+        <span class="hero-eyebrow"><span data-icon="sparkles" data-icon-size="14"></span> Captura segura de fotografias</span>
+        <h1>Links temporários.<br><span class="gradient-text">Fotografias protegidas.</span></h1>
+        <p class="lead">Gere um link de uso controlado, receba fotos de qualquer celular ou webcam e gerencie tudo em um painel privado — com expiração automática e consentimento registrado.</p>
+
+        <div class="hero-features">
+          <div class="hero-feature">
+            <span class="feature-icon" data-icon="clock" data-icon-size="17"></span>
+            <div><strong>Validade configurável</strong><span>De 10 minutos a 7 dias, com revogação imediata.</span></div>
+          </div>
+          <div class="hero-feature">
+            <span class="feature-icon" data-icon="shield-check" data-icon-size="17"></span>
+            <div><strong>Armazenamento privado</strong><span>Imagens no Cloudflare R2, acessíveis só por endpoints autenticados.</span></div>
+          </div>
+          <div class="hero-feature">
+            <span class="feature-icon" data-icon="fingerprint" data-icon-size="17"></span>
+            <div><strong>Consentimento e LGPD</strong><span>Autorização explícita registrada com data, versão e retenção definida.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hero-footer">
+        <span>Cloudflare Workers · D1 · R2</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>HTTPS obrigatório</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Plano gratuito</span>
+      </footer>
+    </section>
+
+    <section class="login-side">
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          <a class="brand" href="/" aria-label="PhotoLink">
+            <span class="brand-mark" data-icon="camera" data-icon-size="20"></span>
+            <span class="brand-name">PhotoLink</span>
+          </a>
+        </div>
+
+        <div class="login-card-icon" data-icon="lock" data-icon-size="22"></div>
+        <h2>Acesso administrativo</h2>
+        <p class="sub">Entre com as credenciais geradas durante a instalação.</p>
+
+        <div id="loginAlert" class="form-error login-alert" role="alert" hidden>
+          <span data-icon="alert-triangle" data-icon-size="17"></span>
+          <span id="loginAlertText"></span>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="field">
+            <label for="username">Usuário</label>
+            <div class="input-group">
+              <span data-icon="user-round" data-icon-size="17"></span>
+              <input class="input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" placeholder="seu.usuario">
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Senha</label>
+            <div class="input-group">
+              <span data-icon="lock" data-icon-size="17"></span>
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••••••">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="loginButton" type="submit">
+            <span data-icon="log-out" data-icon-size="18"></span>
+            <span id="loginButtonText">Entrar no painel</span>
+          </button>
+        </form>
+
+        <div class="login-note">
+          <span data-icon="shield-check" data-icon-size="16"></span>
+          <span>Sessão protegida por cookie HttpOnly, CSRF e limite de tentativas. Não há cadastro público de administradores.</span>
+        </div>
+
+        <div class="login-meta">
+          <span>PhotoLink Admin</span>
+          <a href="/privacidade">Política de privacidade</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

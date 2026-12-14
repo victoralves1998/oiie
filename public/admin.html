@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Painel administrativo PhotoLink.">
+  <title>PhotoLink — Painel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="#/dashboard" aria-label="PhotoLink">
+          <span class="brand-mark" data-icon="camera" data-icon-size="20"></span>
+          <span class="brand-name">PhotoLink</span>
+        </a>
+        <button class="btn btn-icon sidebar-close" id="sidebarClose" type="button" aria-label="Fechar menu">
+          <span data-icon="x" data-icon-size="18"></span>
+        </button>
+      </div>
+
+      <div>
+        <div class="nav-label">Painel</div>
+        <nav class="sidebar-nav">
+          <a class="nav-item" href="#/dashboard" data-nav="dashboard">
+            <span data-icon="layout-dashboard" data-icon-size="18"></span>
+            <span>Visão geral</span>
+          </a>
+          <a class="nav-item" href="#/links" data-nav="links">
+            <span data-icon="link" data-icon-size="18"></span>
+            <span>Links de captura</span>
+          </a>
+          <a class="nav-item" href="#/settings" data-nav="settings">
+            <span data-icon="settings" data-icon-size="18"></span>
+            <span>Configurações</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-tip">
+        <div class="tip-title"><span data-icon="shield-check" data-icon-size="14"></span> Privacidade por padrão</div>
+        <p>As imagens ficam em bucket privado. Só administradores autenticados acessam a galeria.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-card">
+          <div class="avatar" id="adminAvatar">A</div>
+          <div class="admin-card-text">
+            <div class="admin-card-name" id="adminName">Administrador</div>
+            <div class="admin-card-username" id="adminUsername">—</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost logout-btn" id="logoutBtn" type="button">
+          <span data-icon="log-out" data-icon-size="17"></span>
+          <span>Sair da conta</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="btn btn-icon mobile-menu-btn" id="menuBtn" type="button" aria-label="Abrir menu">
+          <span data-icon="menu" data-icon-size="20"></span>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Visão geral</h1>
+          <p id="pageSubtitle">Indicadores e atividades recentes</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-live">Sistema online</span>
+          <button class="btn btn-primary btn-sm" id="newLinkTop" type="button">
+            <span data-icon="plus" data-icon-size="16"></span>
+            <span>Novo link</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view" id="view" aria-live="polite">
+        <div class="loading-block"><span class="spinner"></span><span>Carregando painel…</span></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

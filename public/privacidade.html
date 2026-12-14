@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Política de Privacidade do PhotoLink: como links temporários, fotografias, consentimento e dados pessoais são tratados conforme a LGPD.">
+  <title>PhotoLink — Política de Privacidade</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/capture.css">
+</head>
+<body>
+  <header class="capture-top">
+    <a class="brand" href="/" aria-label="PhotoLink">
+      <span class="brand-mark" data-icon="camera" data-icon-size="19"></span>
+      <span class="brand-name" data-platform-name>PhotoLink</span>
+    </a>
+    <span class="secure-pill"><span data-icon="lock" data-icon-size="12"></span> Ambiente privado</span>
+  </header>
+
+  <main class="page-wrap privacy-page">
+    <a class="btn btn-ghost btn-sm back" href="/"><span data-icon="arrow-left" data-icon-size="15"></span> Voltar</a>
+
+    <div class="card">
+      <h1>Política de Privacidade</h1>
+      <p class="updated">Última atualização: 14 de dezembro de 2026 · Versão 2026.12-v1</p>
+
+      <p>
+        O <strong data-platform-name>PhotoLink</strong> é uma plataforma de captura temporária de fotografias.
+        Este documento explica, de forma clara, quais dados são tratados, com qual finalidade, por quanto tempo,
+        com quem podem ser compartilhados e como você pode exercer os direitos previstos na
+        <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>.
+      </p>
+
+      <h2>1. Quem é o responsável pelo tratamento</h2>
+      <p>
+        Cada link de captura é criado por um responsável identificado na própria página de captura, que define a
+        finalidade da coleta. O responsável pelo link é o <strong>controlador</strong> das fotografias solicitadas.
+        A plataforma atua como <strong>operadora</strong>, oferecendo a infraestrutura técnica de captura,
+        armazenamento privado e entrega das imagens.
+      </p>
+      <p>
+        Para dúvidas, solicitações ou exercício de direitos relacionados a um link específico, entre em contato
+        primeiro com o responsável indicado na página de captura. O contato de suporte da plataforma está
+        disponível abaixo.
+      </p>
+
+      <h2>2. Quais dados são tratados</h2>
+      <ul>
+        <li><strong>Fotografias enviadas:</strong> imagens JPEG capturadas voluntariamente pela câmera do seu dispositivo após o consentimento.</li>
+        <li><strong>Registro de consentimento:</strong> versão do texto aceito, resumo criptográfico (hash) do texto, data e hora do aceite e vínculo com o link. Não é armazenado o texto completo individualizado.</li>
+        <li><strong>Dados técnicos da sessão:</strong> data e hora de criação, recebimento das imagens, quantidade de fotos, identificadores internos, dimensões e tamanho dos arquivos.</li>
+        <li><strong>Endereço IP:</strong> utilizado apenas de forma pseudonimizada (resumo HMAC-SHA-256 com segredo do servidor) para limitar abusos e ataques. O IP em texto claro não é armazenado.</li>
+        <li><strong>Registros de atividade administrativa:</strong> ações de administradores autorizados, sem conteúdo das fotografias.</li>
+      </ul>
+      <p>
+        <strong>Não coletamos</strong> sua localização, microfone, dados biométricos, documentos, contatos,
+        identificação civil ou dados de pagamento. O acesso à câmera só ocorre após o seu consentimento explícito
+        e a autorização do navegador; se você negar, nenhuma imagem é capturada por qualquer outro meio.
+      </p>
+
+      <h2>3. Finalidade e base legal</h2>
+      <p>
+        As fotografias são capturadas exclusivamente para a finalidade informada pelo responsável no momento do
+        link. A base legal é o <strong>consentimento do titular</strong> (art. 7º, inciso I, da LGPD), manifestado
+        por ação afirmativa e registrado com data, hora, versão e hash do texto. O tratamento de dados técnicos para
+        segurança e prevenção a fraudes fundamenta-se no legítimo interesse (art. 7º, inciso IX), sempre limitado ao
+        necessário.
+      </p>
+
+      <h2>4. Armazenamento e prazo de retenção</h2>
+      <p>
+        As imagens ficam em armazenamento de objetos privado, sem qualquer endereço público, índice de busca,
+        galeria aberta ou compartilhamento automático. O acesso é restrito ao responsável pelo link e a
+        administradores autorizados da plataforma, mediante autenticação.
+      </p>
+      <p>
+        Cada link define um prazo de retenção a partir da data de recebimento de cada fotografia. Ao final desse
+        prazo, um processo automático executado a cada hora apaga as imagens do armazenamento e os registros
+        associados. Links expirados, sessões abandonadas e consentimentos vencidos também são limpos
+        automaticamente. Enquanto o prazo não termina, o responsável pode excluir fotografias e sessões
+        manualmente.
+      </p>
+
+      <h2>5. Compartilhamento</h2>
+      <p>
+        As fotografias não são vendidas, alugadas, publicadas ou compartilhadas para publicidade. Elas podem ser
+        acessadas apenas pelo responsável do link e por administradores autorizados, e são processadas pela
+        infraestrutura do provedor de nuvem utilizado pela plataforma (Cloudflare), estritamente para hospedagem,
+        banco de dados, armazenamento privado e segurança. O provedor não recebe autorização para usar as imagens
+        para finalidades próprias.
+      </p>
+      <p>
+        Dados podem ser divulgados se houver obrigação legal, ordem judicial ou requisição de autoridade
+        competente, sempre nos limites da lei e com registro da solicitação.
+      </p>
+
+      <h2>6. Segurança</h2>
+      <ul>
+        <li>Links usam tokens criptograficamente aleatórios, temporários e revogáveis.</li>
+        <li>Cada sessão de captura usa um segredo próprio, armazenado apenas como hash SHA-256 no servidor.</li>
+        <li>O painel administrativo usa senha com derivação PBKDF2, cookies HttpOnly/SameSite, proteção CSRF e bloqueio por tentativas.</li>
+        <li>Uploads aceitam apenas JPEG válido, com limite de tamanho, verificação de integridade e limite de requisições.</li>
+        <li>As imagens são privadas por padrão; não há endpoint público de galeria.</li>
+        <li>O tráfego deve ser servido por HTTPS, com cabeçalhos de segurança e política de conteúdo restritiva.</li>
+      </ul>
+
+      <h2>7. Seus direitos</h2>
+      <p>Nos termos da LGPD, você pode solicitar:</p>
+      <ul>
+        <li>confirmação da existência de tratamento e acesso às informações sobre o tratamento;</li>
+        <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+        <li>eliminação das fotografias e revogação do consentimento;</li>
+        <li>informação sobre compartilhamentos e sobre a possibilidade de não consentir;</li>
+        <li>portabilidade, quando aplicável, e oposição a tratamentos irregulares.</li>
+      </ul>
+      <p>
+        Para revogar o consentimento ou excluir imagens de um link específico, contate o responsável indicado na
+        página de captura. A plataforma apoiará o responsável no atendimento. A revogação não afeta tratamentos
+        realizados anteriormente com base no consentimento válido, nem obrigações legais de guarda.
+      </p>
+
+      <h2>8. Cookies e armazenamento local</h2>
+      <p>
+        A página pública de captura não utiliza cookies de publicidade, rastreamento ou perfilamento. O painel
+        administrativo utiliza um cookie de sessão estritamente necessário, com atributos HttpOnly, SameSite e
+        Secure em HTTPS. A página de captura mantém os dados da sessão apenas na memória da aba e pode usar
+        armazenamento local técnico para preferências de interface.
+      </p>
+
+      <h2>9. Transferência internacional</h2>
+      <p>
+        A infraestrutura em nuvem pode processar dados em outros países, conforme a região configurada pelo
+        responsável. Nesses casos, são adotadas salvaguardas contratuais e técnicas compatíveis com a LGPD e com
+        as regras aplicáveis de transferência internacional.
+      </p>
+
+      <h2>10. Alterações desta política</h2>
+      <p>
+        Esta política pode ser atualizada para refletir mudanças técnicas, legais ou operacionais. A versão e a
+        data no topo indicam a redação vigente. Alterações relevantes no texto de consentimento exigem novo
+        aceite antes de uma nova captura.
+      </p>
+
+      <div class="privacy-contact">
+        <h2>11. Contato</h2>
+        <p>
+          Para assuntos de privacidade, segurança ou exercício de direitos, fale com o responsável pelo link.
+          Suporte da plataforma:
+          <a data-support-email href="/" hidden>—</a>
+          <span data-support-fallback>o contato informado pelo administrador da plataforma</span>.
+        </p>
+      </div>
+    </div>
+
+    <footer class="capture-footer">
+      <span>© <span id="footerYear">2026</span> <span data-platform-name>PhotoLink</span></span>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="/">Área restrita</a>
+    </footer>
+  </main>
+
+  <script type="module" src="/js/privacy.js"></script>
+</body>
+</html>

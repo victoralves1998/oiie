@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# PhotoLink: área administrativa, links temporários de captura e API
+# não devem ser indexados por mecanismos de busca.

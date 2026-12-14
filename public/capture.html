@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Captura segura de fotografias solicitada por um responsável.">
+  <title>PhotoLink — Captura de fotografias</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/capture.css">
+</head>
+<body class="capture-body">
+  <header class="capture-top">
+    <a class="brand" href="/privacidade" aria-label="PhotoLink — política de privacidade">
+      <span class="brand-mark" data-icon="camera" data-icon-size="19"></span>
+      <span class="brand-name">PhotoLink</span>
+    </a>
+    <span class="secure-pill"><span data-icon="lock" data-icon-size="12"></span> Conexão segura</span>
+  </header>
+
+  <main class="capture-main" id="captureMain">
+    <section class="capture-screen" id="screenLoading" aria-live="polite">
+      <div class="capture-card center-card">
+        <span class="spinner"></span>
+        <p class="muted">Verificando o link com segurança…</p>
+      </div>
+    </section>
+
+    <section class="capture-screen" id="screenInvalid" hidden aria-live="polite">
+      <div class="capture-card center-card">
+        <div class="state-icon danger" data-icon="link-off" data-icon-size="30"></div>
+        <h1 id="invalidTitle">Link indisponível</h1>
+        <p class="muted" id="invalidMessage">Este link não está mais disponível.</p>
+        <div class="callout">
+          <span data-icon="info" data-icon-size="16"></span>
+          <p>Solicite um novo link ao responsável pela captura. Nenhuma foto foi coletada nesta página.</p>
+        </div>
+        <a class="btn btn-soft btn-block" href="/privacidade" target="_blank" rel="noopener"><span data-icon="shield-check" data-icon-size="16"></span> Política de privacidade</a>
+      </div>
+    </section>
+
+    <section class="capture-screen" id="screenConsent" hidden aria-live="polite">
+      <div class="capture-card">
+        <div class="request-head">
+          <span class="request-badge"><span data-icon="sparkles" data-icon-size="14"></span> Solicitação de fotografias</span>
+          <h1>Olá! <span id="ownerName" class="gradient-text">—</span> solicitou fotos.</h1>
+          <p class="request-purpose-label">Finalidade informada pelo responsável:</p>
+          <p class="request-purpose" id="purpose">—</p>
+        </div>
+
+        <div class="request-facts">
+          <div class="fact">
+            <span class="fact-icon" data-icon="camera" data-icon-size="18"></span>
+            <div><strong id="factPhotos">Até 10 fotos</strong><span>capturadas automaticamente</span></div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon" data-icon="clock" data-icon-size="18"></span>
+            <div><strong id="factValidity">Link temporário</strong><span id="factInterval">intervalo configurado</span></div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon" data-icon="shield-check" data-icon-size="18"></span>
+            <div><strong id="factRetention">Armazenamento privado</strong><span>acesso restrito ao responsável</span></div>
+          </div>
+        </div>
+
+        <div class="consent-block">
+          <div class="consent-head">
+            <span class="consent-icon" data-icon="fingerprint" data-icon-size="18"></span>
+            <div>
+              <h2>Consentimento para captura e envio</h2>
+              <p>Leia com atenção antes de continuar.</p>
+            </div>
+          </div>
+          <div class="consent-text" id="consentText" tabindex="0" aria-label="Texto do consentimento"></div>
+        </div>
+
+        <label class="checkbox consent-checkbox" for="consentCheckbox">
+          <input type="checkbox" id="consentCheckbox">
+          <span>Li e concordo com o consentimento acima. Autorizo a captura das fotografias e o envio ao responsável identificado.</span>
+        </label>
+
+        <div class="form-error" id="consentError" role="alert" hidden>
+          <span data-icon="alert-triangle" data-icon-size="17"></span>
+          <span id="consentErrorText"></span>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" id="startButton" type="button" disabled>
+          <span data-icon="camera" data-icon-size="19"></span>
+          <span id="startButtonText">Aceitar e ativar a câmera</span>
+        </button>
+
+        <p class="permission-note"><span data-icon="lock" data-icon-size="13"></span> A câmera só será ativada após você aceitar e autorizar o acesso no navegador. Se você negar, não tentaremos obter imagens por outro meio.</p>
+
+        <div class="consent-footer">
+          <span id="platformNameFooter">PhotoLink</span>
+          <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="capture-screen" id="screenCamera" hidden aria-live="polite">
+      <div class="capture-card camera-card">
+        <div class="capture-head">
+          <div>
+            <div class="capture-status"><span class="live-dot"></span><span id="captureStatus">Preparando câmera…</span></div>
+            <p class="capture-sub" id="captureSub">Mantenha o dispositivo firme.</p>
+          </div>
+          <div class="photo-counter"><span id="photoCount">0</span><small>/ <span id="photoMax">10</span></small></div>
+        </div>
+
+        <div class="video-frame" id="videoFrame">
+          <video id="camera" playsinline autoplay muted aria-label="Pré-visualização da câmera"></video>
+          <div class="video-grid" aria-hidden="true"></div>
+          <div class="flash" id="flash" aria-hidden="true"></div>
+          <div class="countdown" id="countdown" hidden aria-live="polite">
+            <span id="countdownNumber">3</span>
+          </div>
+          <div class="frame-hint" id="frameHint"><span data-icon="camera" data-icon-size="15"></span> Enquadre o que deseja fotografar</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <div class="progress-caption">
+            <span id="progressText">0 de 10 fotografias</span>
+            <span id="progressPercent">0%</span>
+          </div>
+        </div>
+
+        <div class="upload-alert" id="uploadAlert" hidden role="alert">
+          <div class="upload-alert-text">
+            <span data-icon="alert-triangle" data-icon-size="18"></span>
+            <div>
+              <strong>Falha no envio de uma fotografia</strong>
+              <p id="uploadAlertMessage">Verifique sua conexão e tente novamente.</p>
+            </div>
+          </div>
+          <div class="upload-alert-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="retryUploadButton"><span data-icon="refresh-cw" data-icon-size="15"></span> Tentar novamente</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="finishAnywayButton">Finalizar com as fotos enviadas</button>
+          </div>
+        </div>
+
+        <div class="thumbs-block">
+          <div class="thumbs-head">
+            <span>Capturas enviadas</span>
+            <span class="muted" id="thumbsHint">As miniaturas aparecem aqui</span>
+          </div>
+          <div class="thumbs" id="thumbs" aria-label="Miniaturas das capturas"></div>
+        </div>
+
+        <div class="camera-toolbar">
+          <div class="camera-select-wrap">
+            <label for="cameraSelect"><span data-icon="switch-camera" data-icon-size="15"></span> Câmera</label>
+            <select class="select" id="cameraSelect" aria-label="Selecionar câmera" hidden></select>
+          </div>
+          <button class="btn btn-danger btn-sm" type="button" id="stopButton"><span data-icon="stop-circle" data-icon-size="16"></span> Encerrar captura</button>
+        </div>
+
+        <p class="privacy-mini"><span data-icon="shield-check" data-icon-size="13"></span> Fotos comprimidas e enviadas diretamente ao responsável. Nada é publicado publicamente.</p>
+      </div>
+    </section>
+
+    <section class="capture-screen" id="screenSuccess" hidden aria-live="polite">
+      <div class="capture-card center-card">
+        <div class="success-orbit">
+          <div class="success-check" data-icon="check" data-icon-size="34"></div>
+        </div>
+        <h1 id="successTitle">Fotografias enviadas!</h1>
+        <p class="success-message" id="successMessage">As imagens foram recebidas com segurança pelo responsável.</p>
+        <div class="success-summary">
+          <div><strong id="successCount">0</strong><span>fotos enviadas</span></div>
+          <div class="summary-divider"></div>
+          <div><strong id="successRetention">—</strong><span>prazo de retenção</span></div>
+        </div>
+        <div class="callout success">
+          <span data-icon="shield-check" data-icon-size="17"></span>
+          <p id="successPrivacy">Você pode fechar esta página. O acesso às fotografias é restrito a pessoas autorizadas.</p>
+        </div>
+        <a class="btn btn-soft btn-block" href="/privacidade" target="_blank" rel="noopener"><span data-icon="shield-check" data-icon-size="16"></span> Entender como seus dados são tratados</a>
+      </div>
+    </section>
+
+    <section class="capture-screen" id="screenError" hidden aria-live="polite">
+      <div class="capture-card center-card">
+        <div class="state-icon danger" id="errorIcon" data-icon="camera-off" data-icon-size="30"></div>
+        <h1 id="errorTitle">Não foi possível ativar a câmera</h1>
+        <p class="muted" id="errorMessage">Verifique as permissões do navegador.</p>
+        <div class="callout" id="errorCallout">
+          <span data-icon="info" data-icon-size="16"></span>
+          <p id="errorCalloutText">Se você negou a permissão, o PhotoLink não tentará obter imagens por outro meio.</p>
+        </div>
+        <div class="error-actions">
+          <button class="btn btn-primary btn-block" type="button" id="errorRetryButton"><span data-icon="refresh-cw" data-icon-size="16"></span> <span id="errorRetryText">Tentar novamente</span></button>
+          <a class="btn btn-ghost btn-block" href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="capture-footer">
+    <span>© <span id="footerYear">2026</span> <span class="footer-platform">PhotoLink</span></span>
+    <span class="dot" aria-hidden="true"></span>
+    <a href="/privacidade" target="_blank" rel="noopener">Privacidade e LGPD</a>
+  </footer>
+
+  <div class="capture-dialog-backdrop" id="stopDialog" hidden>
+    <div class="capture-dialog" role="dialog" aria-modal="true" aria-labelledby="stopDialogTitle">
+      <div class="dialog-icon" data-icon="stop-circle" data-icon-size="24"></div>
+      <h2 id="stopDialogTitle">Encerrar captura?</h2>
+      <p>As fotografias já enviadas serão mantidas. Você não poderá retomar esta mesma sessão.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" id="stopCancelButton">Continuar capturando</button>
+        <button class="btn btn-danger" type="button" id="stopConfirmButton">Encerrar agora</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/capture.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "PhotoLink",
+  "short_name": "PhotoLink",
+  "description": "Captura temporária e segura de fotografias com consentimento LGPD.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
